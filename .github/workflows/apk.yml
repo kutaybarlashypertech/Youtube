@@ -1,0 +1,39 @@
+name: YouTube APK Uret
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu Cek
+        uses: actions/checkout@v4
+
+      - name: YouTube.zip Dosyasini Ac
+        run: |
+          if [ -f "YouTube.zip" ]; then
+            unzip -o YouTube.zip
+          fi
+
+      - name: JDK 17 Kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Gradle Kur
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.7'
+
+      - name: APK Derle
+        run: gradle assembleDebug
+
+      - name: APK Dosyasini Yukle
+        uses: actions/upload-artifact@v4
+        with:
+          name: YouTube-Video-Muzik-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
